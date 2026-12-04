@@ -119,7 +119,7 @@ class WallpaperProviderService: Service() {
                             }
 
                             val wallpaper = Wallpaper(
-                                uri = trimmedLine,
+                                uri = MediaProxyUri.rewriteIfNeeded(trimmedLine),
                                 type = type,
                                 displayMode = WallpaperDisplayMode.DEFAULT,
                                 title = currentTitle,
@@ -154,7 +154,7 @@ class WallpaperProviderService: Service() {
                         // Convert the list of Media objects into a list of Wallpaper objects
                         ?.map { media ->
                             Wallpaper(
-                                media.preferredMediaUri,
+                                MediaProxyUri.rewriteIfNeeded(media.preferredMediaUri),
                                 media.mediaType,
                                 WallpaperDisplayMode.DEFAULT,
                                 media.title,

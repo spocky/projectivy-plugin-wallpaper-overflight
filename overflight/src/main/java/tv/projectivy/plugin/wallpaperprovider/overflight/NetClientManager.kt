@@ -15,7 +15,10 @@ import kotlin.time.Duration.Companion.seconds
 
 object NetClientManager {
 
+    private const val TAG = "NetClientManager"
     private const val CALL_TIMEOUT_IN_S = 5L
+    private const val MEDIA_CONNECT_TIMEOUT_IN_S = 15L
+    private const val MEDIA_READ_TIMEOUT_IN_S = 30L
     private const val CACHE_SIZE = 10 * 1024 * 1024L
 
     private val NO_OVERRIDE_CACHE_CONTROL_HEADERS = listOf("no-store", "no-cache", "must-revalidate", "max-age=")
@@ -25,14 +28,44 @@ object NetClientManager {
             .maxAge(PreferencesManager.cacheDurationHours.hours)
             .build()
 
-    lateinit var httpClient: OkHttpClient
+    @Volatile
+    private var initialized = false
 
+    lateinit var httpClient: OkHttpClient
+        private set
+
+    lateinit var mediaProxyHttpClient: OkHttpClient
+        private set
+
+    @Synchronized
     fun init(context: Context) {
+        if (initialized) return
+        val appContext = context.applicationContext
         TrafficStats.setThreadStatsTag(1906)
+
         httpClient = OkHttpClient.Builder()
-            .cache(Cache(context.cacheDir, CACHE_SIZE))
+            .cache(Cache(appContext.cacheDir, CACHE_SIZE))
             .callTimeout(CALL_TIMEOUT_IN_S.seconds)
             .addNetworkInterceptor(CacheInterceptor())
+            .build()
+
+        mediaProxyHttpClient = buildMediaProxyHttpClient()
+        initialized = true
+    }
+
+    private fun buildMediaProxyHttpClient(): OkHttpClient {
+        return OkHttpClient.Builder()
+            .connectTimeout(MEDIA_CONNECT_TIMEOUT_IN_S.seconds)
+            .readTimeout(MEDIA_READ_TIMEOUT_IN_S.seconds)
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .addInterceptor { chain ->
+                val url = chain.request().url
+                if ((url.scheme != "https") || !MediaProxyUri.isAllowedHost(url.host)) {
+                    throw IOException("Refusing non-allowlisted media request: ${url.scheme}://${url.host}")
+                }
+                chain.proceed(chain.request())
+            }
             .build()
     }
 
@@ -50,7 +83,7 @@ object NetClientManager {
                 if (response.isSuccessful) {
                     return response.body.string()
                 }
-                Log.d("NetClientManager", "Request unsuccessful. Response code:" + response.code)
+                Log.d(TAG, "Request unsuccessful. Response code:" + response.code)
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -74,10 +107,9 @@ object NetClientManager {
                 ?.let { return response }
 
             return response.newBuilder()
-                    .removeHeader("Cache-Control")
-                    .addHeader("Cache-Control", cacheControl.toString())
-                    .build()
+                .removeHeader("Cache-Control")
+                .addHeader("Cache-Control", cacheControl.toString())
+                .build()
         }
     }
-
 }

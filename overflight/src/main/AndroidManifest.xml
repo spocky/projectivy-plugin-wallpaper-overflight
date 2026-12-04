@@ -5,6 +5,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <permission
+        android:name="${applicationId}.permission.WRITE_MEDIA"
+        android:protectionLevel="signature" />
+
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
@@ -81,6 +85,14 @@
                 android:name="updateMode"
                 android:value="1"/>
         </service>
+
+        <provider
+            android:name=".MediaProxyContentProvider"
+            android:authorities="${applicationId}.media"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:writePermission="${applicationId}.permission.WRITE_MEDIA"
+            tools:ignore="ExportedContentProvider" />
 
     </application>
 
