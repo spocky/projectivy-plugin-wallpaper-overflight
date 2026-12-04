@@ -24,6 +24,7 @@ This is not a screensaver but a wallpaper provider dedicated to Projectivy Launc
         "location": "Media source",
         "title": "Media title",
         "author": "Media author",
+        "tags": ["tag1", "tag2"],
         "url_img": "http://url-to-image.jpg",
         "url_1080p": "http://url-to-1080p-video.mp4",
         "url_1080p_hdr": "http://url-to-1080p-hdr-video.mp4",

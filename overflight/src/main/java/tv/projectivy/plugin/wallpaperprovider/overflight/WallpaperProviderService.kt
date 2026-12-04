@@ -63,7 +63,7 @@ class WallpaperProviderService: Service() {
             val keywords = if (filter.isBlank()) {
                 emptyList()
             } else {
-                filter.split(Regex(",+")).filter { it.isNotBlank() }
+                filter.split(Regex(",+")).map { it.trim() }.filter { it.isNotBlank() }
             }
 
             return parseMediaSource(mediaSourceString?.trim(), keywords)
@@ -151,6 +151,7 @@ class WallpaperProviderService: Service() {
                     json.decodeFromString<List<Media?>?>(jsonString)
                         ?.asSequence()
                         ?.filterNotNull()
+                        ?.filter { it.matches(keywords) }
                         // Convert the list of Media objects into a list of Wallpaper objects
                         ?.map { media ->
                             Wallpaper(
@@ -164,13 +165,22 @@ class WallpaperProviderService: Service() {
                         }
                         // Filter out any wallpapers with an empty URI
                         ?.filter { it.uri.isNotBlank() }
-                        ?.filter { it.matches(keywords) }
                         ?.take(MAX_WALLPAPERS_COUNT)
                         ?.toList() ?: emptyList()
                 } catch (e: Exception) {
                     Log.e("JSON Parsing", "Error parsing JSON: $e")
                     emptyList()
                 }
+            }
+        }
+
+        private fun Media.matches(keywords: List<String>): Boolean {
+            if (keywords.isEmpty()) return true
+            return keywords.any { keyword ->
+                title.contains(keyword, ignoreCase = true) ||
+                        location.contains(keyword, ignoreCase = true) ||
+                        author.contains(keyword, ignoreCase = true) ||
+                        tags.any { tag -> tag.contains(keyword, ignoreCase = true) }
             }
         }
 

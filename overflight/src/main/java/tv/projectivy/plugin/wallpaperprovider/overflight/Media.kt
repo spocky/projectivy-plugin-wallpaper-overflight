@@ -15,7 +15,8 @@ data class Media(val location: String="",
                  val url_1080p_hdr: String="",
                  val url_4k: String="",
                  val url_4k_hdr: String="",
-                 val author: String="") {
+                 val author: String="",
+                 val tags: List<String> = emptyList()) {
 
     val mediaType: Int
         get() = when {
