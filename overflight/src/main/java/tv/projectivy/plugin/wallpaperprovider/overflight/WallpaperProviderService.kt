@@ -109,7 +109,7 @@ class WallpaperProviderService: Service() {
                     var currentTitle: String? = null
                     var currentSource: String? = null
                     val groupTitleRegex = Regex("group-title=\"([^\"]+)\"")
-                    val videoRegex = Regex("\\.(mp4|mkv|webm|mov|m4v|3gp|ts|m3u8)(\\?.*)?$", RegexOption.IGNORE_CASE)
+                    val imageRegex = Regex("\\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)([?#].*)?$", RegexOption.IGNORE_CASE)
 
                     m3uString.lineSequence().forEach { line ->
                         if (wallpapers.size >= MAX_WALLPAPERS_COUNT) return@withContext wallpapers
@@ -118,20 +118,23 @@ class WallpaperProviderService: Service() {
                         if (trimmedLine.isEmpty()) return@forEach
 
                         if (trimmedLine.startsWith("#EXTINF:")) {
-                            // Extract title: it's everything after the last comma
-                            val commaIndex = trimmedLine.lastIndexOf(',')
-                            if (commaIndex != -1) {
-                                currentTitle = trimmedLine.substring(commaIndex + 1).trim()
+                            // Extract title: everything after the first comma outside quotes
+                            val commaIndex = findExtInfTitleSeparator(trimmedLine)
+                            val header = if (commaIndex != -1) {
+                                currentTitle = trimmedLine.substring(commaIndex + 1).trim().ifEmpty { null }
+                                trimmedLine.substring(0, commaIndex)
+                            } else {
+                                trimmedLine
                             }
                             // Extract group-title as source if present
-                            val groupTitleMatch = groupTitleRegex.find(trimmedLine)
+                            val groupTitleMatch = groupTitleRegex.find(header)
                             currentSource = groupTitleMatch?.groupValues?.get(1)
                         } else if (!trimmedLine.startsWith("#")) {
-                            // This should be the URI
-                            val type = if (line.contains(videoRegex)) {
-                                WallpaperType.VIDEO
-                            } else {
+                            // This should be the URI; M3U streams (including DASH .mpd or extensionless IPTV URLs) default to VIDEO
+                            val type = if (imageRegex.containsMatchIn(trimmedLine)) {
                                 WallpaperType.IMAGE
+                            } else {
+                                WallpaperType.VIDEO
                             }
 
                             val wallpaper = Wallpaper(
@@ -158,6 +161,17 @@ class WallpaperProviderService: Service() {
                     emptyList()
                 }
             }
+        }
+
+        private fun findExtInfTitleSeparator(line: String): Int {
+            var inQuotes = false
+            for (i in line.indices) {
+                when (line[i]) {
+                    '"' -> inQuotes = !inQuotes
+                    ',' -> if (!inQuotes) return i
+                }
+            }
+            return -1
         }
 
         suspend fun parseJson(jsonString: String, keywords: List<String>): List<Wallpaper> {
