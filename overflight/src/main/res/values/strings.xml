@@ -21,5 +21,11 @@
     <string name="setting_cache_duration">Media source cache duration (in hours)</string>
     <string name="setting_filter_keywords">Filter keywords (comma separated)</string>
     <string name="setting_wallpaper_count">Found wallpapers count</string>
+    <string name="setting_about_terms">About &amp; terms</string>
+    <string name="about_disclaimer">Overflight does not host any media files; it simply displays publicly accessible images and videos from external sources. Third-party sources may change or become unavailable without notice.\n\nCurated and community-submitted sources are reviewed before being listed. If you are a rights holder or notice any content that should be removed, please reach out and we will promptly address it.</string>
+    <string name="terms_of_service">Terms of Service</string>
+    <string name="terms_of_service_url">https://projectivylauncher.com/terms.html</string>
+    <string name="no_browser_found">No web browser installed on this device.</string>
+    <string name="back">Back</string>
     <string name="loading">Loading…</string>
 </resources>

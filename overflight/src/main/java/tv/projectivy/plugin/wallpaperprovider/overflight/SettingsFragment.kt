@@ -106,6 +106,13 @@ class SettingsFragment : GuidedStepSupportFragment() {
             .infoOnly(true)
             .build()
             .also { actions.add(it) }
+
+        GuidedAction.Builder(context)
+            .id(ACTION_ID_ABOUT)
+            .title(getString(R.string.setting_about_terms))
+            .hasNext(true)
+            .build()
+            .also { actions.add(it) }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -156,6 +163,9 @@ class SettingsFragment : GuidedStepSupportFragment() {
                 findActionById(ACTION_ID_FILTER_KEYWORDS)?.description = PreferencesManager.filterKeywords
                 notifyActionChangedIfFound(ACTION_ID_FILTER_KEYWORDS)
                 updateWallpaperCount()
+            }
+            ACTION_ID_ABOUT -> {
+                add(parentFragmentManager, AboutFragment())
             }
         }
     }
@@ -297,6 +307,7 @@ class SettingsFragment : GuidedStepSupportFragment() {
         private const val ACTION_ID_FILTER_KEYWORDS = 6L
         private const val ACTION_ID_WALLPAPER_COUNT = 7L
         private const val ACTION_ID_PREDEFINED_SOURCES = 8L
+        private const val ACTION_ID_ABOUT = 9L
         private const val ACTION_ID_PREDEFINED_SOURCE_BASE = 1000L
         private const val CHECK_SET_ID_MEDIA_SOURCE = 100
     }
