@@ -4,7 +4,7 @@ appId = "tv.projectivy.plugin.wallpaperprovider.overflight"
 compileSdk = "37"
 minSdk = "23"
 targetSdk = "37"
-versionCode = "7"
+versionCode = "8"
 versionName = "1.30"
 
 # Kotlin
