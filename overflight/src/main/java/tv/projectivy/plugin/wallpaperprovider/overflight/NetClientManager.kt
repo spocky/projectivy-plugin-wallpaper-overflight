@@ -75,17 +75,17 @@ object NetClientManager {
     fun request(url: String): String? {
         val trimmedUrl = url.trim()
         if (trimmedUrl.isBlank()) return null
-        val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
-            Log.w(TAG, "Invalid URL: $url")
-            return null
-        }
         return try {
+            val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
+                Log.w(TAG, "Invalid URL: $url")
+                return null
+            }
             val request: Request = Request.Builder()
                 .url(httpUrl)
                 .build()
             newCall(request)
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to create request for $url", e)
+            Log.w(TAG, "Failed to perform request for $url", e)
             null
         }
     }
@@ -107,11 +107,11 @@ object NetClientManager {
     fun requestBitmap(url: String, maxSizePx: Int = 512): Bitmap? {
         val trimmedUrl = url.trim()
         if (trimmedUrl.isBlank()) return null
-        val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
-            Log.w(TAG, "Invalid URL for bitmap: $url")
-            return null
-        }
         try {
+            val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
+                Log.w(TAG, "Invalid URL for bitmap: $url")
+                return null
+            }
             val request: Request = Request.Builder()
                 .url(httpUrl)
                 .build()
