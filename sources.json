@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Aerials",
+        "description": "Aerial slow-motion videos (1080p/4K, SDR/HDR)",
+        "image": "",
+        "sourceUrl": "https://raw.githubusercontent.com/spocky/projectivy-plugin-wallpaper-overflight/refs/heads/main/videos.json"
+    },
+    {
+        "title": "Space Wallpapers (ESA/Webb & Hubble)",
+        "description": "Dark space photos from the ESA/Webb and ESA/Hubble top 100",
+        "image": "https://cdn.esahubble.org/archives/images/large/potw2050a.jpg",
+        "sourceUrl": "https://gist.githubusercontent.com/NoZiL/840266858a4aa70dbea952d9a9e3e6b4/raw/wallpapers.json"
+    }
+]

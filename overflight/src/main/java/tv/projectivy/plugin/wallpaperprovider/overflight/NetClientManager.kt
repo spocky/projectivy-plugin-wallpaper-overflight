@@ -1,6 +1,8 @@
 package tv.projectivy.plugin.wallpaperprovider.overflight
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.TrafficStats
 import android.util.Log
 import okhttp3.Cache
@@ -89,6 +91,39 @@ object NetClientManager {
             e.printStackTrace()
         }
         return null
+    }
+
+    fun requestBitmap(url: String, maxSizePx: Int = 512): Bitmap? {
+        if (url.isBlank()) return null
+        val request: Request = Request.Builder()
+            .url(url)
+            .build()
+        try {
+            httpClient.newCall(request).execute().use { response ->
+                if (response.isSuccessful) {
+                    val bytes = response.body.bytes()
+                    return decodeSampledBitmap(bytes, maxSizePx)
+                }
+                Log.d(TAG, "Bitmap request unsuccessful. Response code:" + response.code)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to load bitmap from $url", e)
+        }
+        return null
+    }
+
+    private fun decodeSampledBitmap(bytes: ByteArray, maxSizePx: Int): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sampleSize = 1
+        while (bounds.outWidth / sampleSize > maxSizePx || bounds.outHeight / sampleSize > maxSizePx) {
+            sampleSize *= 2
+        }
+
+        val decodeOptions = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOptions)
     }
 
     class CacheInterceptor : Interceptor {

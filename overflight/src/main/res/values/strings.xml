@@ -14,6 +14,9 @@
     <string name="setting_video_4k">4K</string>
     <string name="setting_video_hdr">HDR</string>
     <string name="setting_fallback">Fallback to lower quality if not available</string>
+    <string name="setting_predefined_sources">Predefined media sources</string>
+    <string name="setting_predefined_sources_custom">Custom</string>
+    <string name="setting_predefined_sources_unavailable">Unavailable</string>
     <string name="setting_media_source">Media source</string>
     <string name="setting_cache_duration">Media source cache duration (in hours)</string>
     <string name="setting_filter_keywords">Filter keywords (comma separated)</string>

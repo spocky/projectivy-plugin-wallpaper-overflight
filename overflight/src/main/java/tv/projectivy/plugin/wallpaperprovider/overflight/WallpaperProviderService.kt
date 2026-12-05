@@ -69,6 +69,22 @@ class WallpaperProviderService: Service() {
             return parseMediaSource(mediaSourceString?.trim(), keywords)
         }
 
+        suspend fun fetchPredefinedSources(): List<MediaSource> {
+            val sourcesString = loadMediaSource(PreferencesManager.MEDIA_SOURCES_URL)?.trim()
+            if (sourcesString.isNullOrBlank()) return emptyList()
+            return withContext(Dispatchers.Default) {
+                try {
+                    json.decodeFromString<List<MediaSource?>?>(sourcesString)
+                        ?.filterNotNull()
+                        ?.filter { it.title.isNotBlank() && it.sourceUrl.isNotBlank() }
+                        ?: emptyList()
+                } catch (e: Exception) {
+                    Log.e("JSON Parsing", "Error parsing media sources JSON: $e")
+                    emptyList()
+                }
+            }
+        }
+
         suspend fun loadMediaSource(url: String): String? {
             return withContext(Dispatchers.IO) {
                 NetClientManager.request(url)
