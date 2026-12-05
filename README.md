@@ -3,10 +3,10 @@
 Provides Apple TV's Aerials screen savers as video wallpapers for Projectivy Launcher.
 Links source : https://docs.google.com/spreadsheets/d/1bboTohF06r-fafrImTExAPqM9m6h2m2lgJyAkQuYVJI
 
-But there's more to it ! You can also customize the URL to the media source, which means you can use this plugin to provide Projectivy any video (or picture) list you want (trailers, live cams...).
+But there's more to it! You can also customize the URL to the media source, which means you can use this plugin to provide Projectivy any video (or picture) list you want (trailers, live cams...).
 Supported formats : JSON, M3U
 
-Feel free to share your custom lists !
+Feel free to share your custom lists! PRs to add wallpapers lists to the predefined `sources.json` are welcome.
 
 Note: M3U support is available from Projectivy 4.70-beta02 onwards, make sure to update your launcher if you want to use it.
 
