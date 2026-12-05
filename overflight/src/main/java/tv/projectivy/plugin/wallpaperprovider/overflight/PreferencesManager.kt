@@ -27,7 +27,7 @@ import kotlin.collections.mapTo
 object PreferencesManager {
     lateinit var preferences: SharedPreferences
     const val DEFAULT_MEDIA_SOURCE_URL = "https://raw.githubusercontent.com/spocky/projectivy-plugin-wallpaper-overflight/refs/heads/main/videos.json"
-    const val MEDIA_SOURCES_URL = "http://192.168.0.36/sources.json" //"https://raw.githubusercontent.com/spocky/projectivy-plugin-wallpaper-overflight/refs/heads/main/sources.json"
+    const val MEDIA_SOURCES_URL = "https://raw.githubusercontent.com/spocky/projectivy-plugin-wallpaper-overflight/refs/heads/main/sources.json"
     const val DEFAULT_CACHE_DURATION_HOURS = 24
 
     fun init(context: Context) {

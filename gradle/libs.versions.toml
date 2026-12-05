@@ -4,36 +4,36 @@ appId = "tv.projectivy.plugin.wallpaperprovider.overflight"
 compileSdk = "37"
 minSdk = "23"
 targetSdk = "37"
-versionCode = "6"
-versionName = "1.20"
+versionCode = "7"
+versionName = "1.30"
 
 # Kotlin
-kotlin = "2.3.21"  # https://github.com/JetBrains/kotlin/releases
+kotlin = "2.5.0"  # https://github.com/JetBrains/kotlin/releases
 
 # Android Gradle Plugin
-agp = "9.2.0"
+agp = "9.5.3"
 
 # Core AndroidX
-core = "1.19.0-alpha01" # https://developer.android.com/jetpack/androidx/releases/core
-appcompat = "1.8.0-alpha01" # https://developer.android.com/jetpack/androidx/releases/appcompat
+core = "1.19.1" # https://developer.android.com/jetpack/androidx/releases/core
+appcompat = "1.8.0" # https://developer.android.com/jetpack/androidx/releases/appcompat
 preference = "1.2.1" # https://developer.android.com/jetpack/androidx/releases/preference
-annotation = "1.10.0" # https://developer.android.com/jetpack/androidx/releases/annotation
+annotation = "1.11.0" # https://developer.android.com/jetpack/androidx/releases/annotation
 
 # Material
-material = "1.14.0-beta01" # https://github.com/material-components/material-components-android/releases
+material = "1.14.0" # https://github.com/material-components/material-components-android/releases
 
 # Kotlinx
-coroutines = "1.11.0-rc01" # https://github.com/Kotlin/kotlinx.coroutines/releases
-serializationJson = "1.11.0" # https://github.com/Kotlin/kotlinx.serialization/releases
+coroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
+serializationJson = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
 
 # Leanback
 leanback = "1.2.0" # https://developer.android.com/jetpack/androidx/releases/leanback
 
 # Lifecycle
-lifecycle = "2.10.0" # https://developer.android.com/jetpack/androidx/releases/lifecycle
+lifecycle = "2.11.1" # https://developer.android.com/jetpack/androidx/releases/lifecycle
 
 # OkHttp
-okhttp = "5.3.2" # https://github.com/square/okhttp/blob/master/CHANGELOG.md
+okhttp = "5.5.1" # https://github.com/square/okhttp/blob/master/CHANGELOG.md
 
 [libraries]
 androidx-leanback = { module = "androidx.leanback:leanback", version.ref = "leanback" }
