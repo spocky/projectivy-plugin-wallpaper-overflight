@@ -7,6 +7,7 @@ import android.net.TrafficStats
 import android.util.Log
 import okhttp3.Cache
 import okhttp3.CacheControl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -72,11 +73,21 @@ object NetClientManager {
     }
 
     fun request(url: String): String? {
-        val request: Request = Request.Builder()
-            .url(url)
-            .build()
-
-        return newCall(request)
+        val trimmedUrl = url.trim()
+        if (trimmedUrl.isBlank()) return null
+        val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
+            Log.w(TAG, "Invalid URL: $url")
+            return null
+        }
+        return try {
+            val request: Request = Request.Builder()
+                .url(httpUrl)
+                .build()
+            newCall(request)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to create request for $url", e)
+            null
+        }
     }
 
     fun newCall(request: Request): String? {
@@ -94,11 +105,16 @@ object NetClientManager {
     }
 
     fun requestBitmap(url: String, maxSizePx: Int = 512): Bitmap? {
-        if (url.isBlank()) return null
-        val request: Request = Request.Builder()
-            .url(url)
-            .build()
+        val trimmedUrl = url.trim()
+        if (trimmedUrl.isBlank()) return null
+        val httpUrl = trimmedUrl.toHttpUrlOrNull() ?: run {
+            Log.w(TAG, "Invalid URL for bitmap: $url")
+            return null
+        }
         try {
+            val request: Request = Request.Builder()
+                .url(httpUrl)
+                .build()
             httpClient.newCall(request).execute().use { response ->
                 if (response.isSuccessful) {
                     val bytes = response.body.bytes()

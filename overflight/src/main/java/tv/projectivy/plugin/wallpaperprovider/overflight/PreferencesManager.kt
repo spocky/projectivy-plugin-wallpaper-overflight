@@ -84,7 +84,7 @@ object PreferencesManager {
         set(value) { PreferencesManager["fallback"]=value }
 
     var mediaSourceUrl: String
-        get() = PreferencesManager["video-source-url", DEFAULT_MEDIA_SOURCE_URL].takeIf { it.isNotEmpty() } ?: DEFAULT_MEDIA_SOURCE_URL
+        get() = PreferencesManager["video-source-url", DEFAULT_MEDIA_SOURCE_URL].takeIf { it.isNotBlank() } ?: DEFAULT_MEDIA_SOURCE_URL
         set(value) { PreferencesManager["video-source-url"]=value }
 
     var cacheDurationHours: Int
